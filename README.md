@@ -129,38 +129,86 @@ See [production readiness and threat model](docs/production-readiness.md). The p
 - [LangGraph StateGraph API](https://reference.langchain.com/python/langgraph/graph/state/StateGraph)
 - [Neo4j Python driver query manual](https://neo4j.com/docs/python-manual/current/query-simple/)
 
-## Google Ads engineering — detailed visual reference gallery
+## Google Ads engineering — repository-specific visual design gallery
 
-Eight conceptual diagrams describe proposed Google Ads extensions. Existing project capabilities remain as documented; proposed graphs, connectors and cloud services are not claims of implementation, benchmark results or affiliation.
+Audience allocation operations and review. The current README describes the audience optimizer, not a completed observability/RCA engine. This proposed Google Ads adaptation follows its actual optimization scope. The ten diagrams below are independent conceptual proposals; they do not claim Google integration, deployment, measured results or affiliation.
 
-### End-to-end reference architecture
+### 01. Operational planning flow
 
-![End-to-end reference architecture](docs/graphics/google-ads/01-system-architecture.svg)
+![AudienceOpsAI: Operational planning flow](docs/graphics/google-ads/01-system-architecture.svg)
 
-### Typed advertising knowledge graph
+**Concept and architecture.** Track plan versions and review outcomes instead of claiming automated incident remediation.
 
-![Typed advertising knowledge graph](docs/graphics/google-ads/02-knowledge-graph.svg)
+**How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Audience brief; Tenant snapshot; Candidate plan; Stress test; Independent approval.
 
-### Bounded multi-agent reasoning
+### 02. Plan dependency graph
 
-![Bounded multi-agent reasoning](docs/graphics/google-ads/03-agent-workflow.svg)
+![AudienceOpsAI: Plan dependency graph](docs/graphics/google-ads/02-knowledge-graph.svg)
 
-### Data ingestion and freshness
+**Concept and architecture.** Version segment definitions, shared reach assumptions and objective weights together.
 
-![Data ingestion and freshness](docs/graphics/google-ads/04-data-pipeline.svg)
+**How to read it.** Nodes are domain components; arrows identify proposed dependencies or feedback. Components: Allocation plan; Segment; Overlap edge; Evidence; Objective; Consent policy.
 
-### Security and human approval
+### 03. Plan execution boundary
 
-![Security and human approval](docs/graphics/google-ads/05-governance.svg)
+![AudienceOpsAI: Plan execution boundary](docs/graphics/google-ads/03-agent-workflow.svg)
 
-### Retrieval, reasoning and SLO plan
+**Concept and architecture.** Only the optimizer determines the plan; the reviewer approves analysis, not Ads activation.
 
-![Retrieval, reasoning and SLO plan](docs/graphics/google-ads/06-evaluation.svg)
+**How to read it.** Branches are independent inputs or analyses that converge for a checked result. Components: Planning request; Graph specialist; Policy specialist; Optimizer; Audit reviewer.
 
-### Advertising decision walkthrough
+### 04. Operational status lifecycle
 
-![Advertising decision walkthrough](docs/graphics/google-ads/07-use-case.svg)
+![AudienceOpsAI: Operational status lifecycle](docs/graphics/google-ads/04-data-pipeline.svg)
 
-### Google Cloud deployment blueprint
+**Concept and architecture.** Track terminal decisions and idempotent audit updates; do not label approvals as campaign launches.
 
-![Google Cloud deployment blueprint](docs/graphics/google-ads/08-cloud-deployment.svg)
+**How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Requested; Validated; Optimized; Pending review; Approved or rejected.
+
+### 05. Stress-test review matrix
+
+![AudienceOpsAI: Stress-test review matrix](docs/graphics/google-ads/05-governance.svg)
+
+**Concept and architecture.** Operators use explicit checks to reject infeasible plans.
+
+**How to read it.** Compare separate evaluation or decision dimensions; cells are not measurements. Components: Budget conservation; Overlap uncertainty; Fatigue ceiling; Consent eligibility; Objective replay; Approval status.
+
+### 06. Evidence freshness inputs
+
+![AudienceOpsAI: Evidence freshness inputs](docs/graphics/google-ads/06-evaluation.svg)
+
+**Concept and architecture.** Proposed aggregate mapping supplies evidence; stale or mismatched snapshots should be rejected.
+
+**How to read it.** Sources are separated from mapping and analysis outputs. Components: Ads aggregate metrics; GA4 aggregate outcomes; Approved segment features; Pinned revision; Eligibility filter; Plan validation.
+
+### 07. Failed plan diagnosis
+
+![AudienceOpsAI: Failed plan diagnosis](docs/graphics/google-ads/07-use-case.svg)
+
+**Concept and architecture.** Categorize validation failures; this is plan diagnosis, not measured advertising outage RCA.
+
+**How to read it.** Nodes are domain components; arrows identify proposed dependencies or feedback. Components: Rejected plan; Budget violation; Consent denial; Missing evidence; Constraint conflict; Review record.
+
+### 08. Human review workflow
+
+![AudienceOpsAI: Human review workflow](docs/graphics/google-ads/08-cloud-deployment.svg)
+
+**Concept and architecture.** Independent role and revision checks prevent approving a superseded plan.
+
+**How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Plan digest; Check reviewer role; Check revision; Record decision; Export simulation.
+
+### 09. Example allocation failure
+
+![AudienceOpsAI: Example allocation failure](docs/graphics/google-ads/09-domain-controls.svg)
+
+**Concept and architecture.** The synthetic scenario illustrates feasible-plan validation, not live campaign performance.
+
+**How to read it.** Branches are independent inputs or analyses that converge for a checked result. Components: Candidate audience mix; Shared reach exceeds assumption; Fatigue limit exceeded; Reject or recompute.
+
+### 10. Operational test plan
+
+![AudienceOpsAI: Operational test plan](docs/graphics/google-ads/10-domain-validation.svg)
+
+**Concept and architecture.** These tests concern planning operations; no observability deployment or measured SLO is claimed.
+
+**How to read it.** Compare separate evaluation or decision dimensions; cells are not measurements. Components: Duplicate request; Infeasible budget; Policy denial; Stale revision; Approval conflict; Audit replay.
