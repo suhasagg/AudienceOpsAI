@@ -462,3 +462,83 @@ Independent proposed adaptations; no claim of live Microsoft integration, intern
 **Expected outputs, failure handling and validation:** No deployed Microsoft Ads operations or SLA claim; verify fail-closed behavior.
 
 References: [Microsoft Advertising report types](https://learn.microsoft.com/en-us/advertising/guides/report-types) · [Customer Insights](https://learn.microsoft.com/en-us/dynamics365/customer-insights/) · [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview).
+
+## Netflix engineering — repository-specific visual gallery
+
+**Streaming ad plan operations and evidence freshness.** The repository currently documents AudienceOptimizer AI, not a deployed outage-RCA engine. Extend its deterministic solver, policy and review ledger with operational diagnostics for fictional streaming inventory.
+
+Independent proposed adaptations inspired by public engineering writing; no private Netflix access, deployed integration, certification or measured results. Examples use fictional or appropriately licensed data.
+
+### 01. Inventory plan intake
+
+![AudienceOpsAI: Inventory plan intake](docs/graphics/netflix/01-inventory-plan-intake.svg)
+
+**Concept and step-by-step architecture:** Validate requested planning window, market and slot units before loading a versioned inventory snapshot. Run existing solver and store only evaluated proposals.
+
+**Diagram reading guide:** Request → Market and slot scope; Market and slot scope → Pin inventory features; Pin inventory features → Optimization; Optimization → Review queue. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend current plan schema with fictional ad-break IDs, inventory revision and deadline; preserve graph retrieval and approval ledger.
+
+**Expected outputs, failure handling and validation:** Duplicate requests idempotent; reject missing scope and invalid inventory.
+
+### 02. Delivery event freshness gate
+
+![AudienceOpsAI: Delivery event freshness gate](docs/graphics/netflix/02-delivery-event-freshness-gate.svg)
+
+**Concept and step-by-step architecture:** Assess late and missing events, align impression and ad-start definitions, then determine whether aggregate features are fresh enough for planning. Avoid treating missing telemetry as zero delivery.
+
+**Diagram reading guide:** Synthetic event batch → Window completeness; Window completeness → Metric definition; Metric definition → Freshness threshold; Freshness threshold → Plan eligibility. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Add versioned aggregate adapter and typed source-quality checks before current graph import; pin event window and metric version.
+
+**Expected outputs, failure handling and validation:** Incomplete windows block plan; test late batch and changed denominator.
+
+### 03. Infeasible streaming allocation diagnosis
+
+![AudienceOpsAI: Infeasible streaming allocation diagnosis](docs/graphics/netflix/03-infeasible-streaming-allocation-diagnosis.svg)
+
+**Concept and step-by-step architecture:** Evaluate every failed constraint independently, join reason codes and source references, recommend corrected inputs rather than silently relax policy.
+
+**Diagram reading guide:** Rejected plan → Ad-load cap failure; Rejected plan → Inventory shortfall; Rejected plan → Missing overlap; Ad-load cap failure → Typed reason report; Inventory shortfall → Typed reason report; Missing overlap → Typed reason report. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend existing policy/evaluator result contract with typed reasons and slot provenance; do not mislabel as service-outage RCA.
+
+**Expected outputs, failure handling and validation:** Report multiple violations; no plan when hard constraint fails.
+
+### 04. Plan dependency revision graph
+
+![AudienceOpsAI: Plan dependency revision graph](docs/graphics/netflix/04-plan-dependency-revision-graph.svg)
+
+**Concept and step-by-step architecture:** Pin plan to exact dependency versions. On changed capacity, overlap or experience limit, flag prior review stale and recompute before export.
+
+**Diagram reading guide:** Plan digest → Capacity revision; Plan digest → Reach evidence; Plan digest → Experience cap; Capacity revision → Review validity; Reach evidence → Review validity; Experience cap → Review validity. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse versioned graph and approval records; add explicit source freshness and invalidation state.
+
+**Expected outputs, failure handling and validation:** No stale approval or live ad-serving mutation.
+
+### 05. Concurrent analyst review
+
+![AudienceOpsAI: Concurrent analyst review](docs/graphics/netflix/05-concurrent-analyst-review.svg)
+
+**Concept and step-by-step architecture:** Validate independent reviewer role, compare-and-set plan version and persist one legal terminal state. Record rejected competing decisions without changing original review.
+
+**Diagram reading guide:** Pending plan → Reviewer A; Pending plan → Reviewer B; Reviewer A → Atomic decision; Reviewer B → Atomic decision; Atomic decision → Audited terminal state. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse approval ledger; add operational view and concurrency fixtures if not present.
+
+**Expected outputs, failure handling and validation:** Test replay, self-approval and concurrent decisions; approval is analysis export only.
+
+### 06. Planning diagnostics regression
+
+![AudienceOpsAI: Planning diagnostics regression](docs/graphics/netflix/06-planning-diagnostics-regression.svg)
+
+**Concept and step-by-step architecture:** Replay known synthetic reports, inspect legality of transitions and reason completeness separately from objective accuracy; verify exact numerical replay.
+
+**Diagram reading guide:** Synthetic break inventory → Stale evidence test; Synthetic break inventory → Constraint failure test; Synthetic break inventory → Review race test; Stale evidence test → Invariant report; Constraint failure test → Invariant report; Review race test → Invariant report. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend optimizer tests with fictional streaming capacity and frequency metadata; preserve existing scenarios and docs.
+
+**Expected outputs, failure handling and validation:** No measured Netflix planning SLA or production optimization result.
+
+Public inspiration: [Netflix Technology Blog](https://netflixtechblog.com/behind-the-scenes-building-a-robust-ads-event-processing-pipeline-e4e86caf9249). The diagrams are independent application proposals, not a reproduction of Netflix's architecture.
