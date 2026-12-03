@@ -1,0 +1,12 @@
+{
+  "tenant":"demo", "version":"synthetic-2026-01", "segments":[
+    {"id":"loyal","name":"Loyal customers","size":42000,"cpm":8,"cvr":0.016,"risk":0.10,"fatigue":0.22,"consent":true,"max_units":6,"tags":["retention","loyalty","email"]},
+    {"id":"intent","name":"High intent visitors","size":65000,"cpm":12,"cvr":0.025,"risk":0.18,"fatigue":0.31,"consent":true,"max_units":7,"tags":["conversion","purchase","web"]},
+    {"id":"new","name":"New prospects","size":160000,"cpm":6,"cvr":0.006,"risk":0.14,"fatigue":0.09,"consent":true,"max_units":8,"tags":["acquisition","reach","display"]},
+    {"id":"winback","name":"Dormant customers","size":32000,"cpm":9,"cvr":0.011,"risk":0.25,"fatigue":0.44,"consent":true,"max_units":4,"tags":["retention","winback","email"]},
+    {"id":"premium","name":"Premium product explorers","size":54000,"cpm":15,"cvr":0.028,"risk":0.12,"fatigue":0.28,"consent":true,"max_units":6,"tags":["conversion","premium","web"]},
+    {"id":"restricted","name":"Consent unavailable","size":22000,"cpm":4,"cvr":0.05,"risk":0.9,"fatigue":0.1,"consent":false,"max_units":8,"tags":["conversion","reach"]}
+  ],
+  "overlaps":[{"a":"loyal","b":"intent","fraction":0.24},{"a":"loyal","b":"winback","fraction":0.12},{"a":"intent","b":"premium","fraction":0.38},{"a":"new","b":"intent","fraction":0.15}],
+  "facts":[{"segment":"loyal","topic":"retention","source":"synthetic:CRM:001","text":"Repeat buyers have shown consistent response to loyalty campaigns."},{"segment":"intent","topic":"conversion","source":"synthetic:web:002","text":"Recent product exploration is associated with higher simulated response."},{"segment":"new","topic":"reach","source":"synthetic:media:003","text":"Broad prospect inventory offers lower modeled impression cost."},{"segment":"premium","topic":"conversion","source":"synthetic:web:004","text":"Premium product exploration overlaps with high-intent traffic."},{"segment":"winback","topic":"retention","source":"synthetic:CRM:005","text":"Dormant audience has higher modeled contact fatigue."},{"segment":"restricted","topic":"policy","source":"synthetic:consent:006","text":"No verified marketing consent; exclude from activation."}]
+}

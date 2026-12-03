@@ -1,0 +1,359 @@
+{
+  "request": {
+    "query": "Optimize conversion and reach with consent",
+    "budget": 1000,
+    "unit": 100,
+    "max_risk": 0.25,
+    "max_fatigue": 0.45,
+    "max_frequency": 3,
+    "min_reach": 0,
+    "weights": {
+      "conversion": 0.45,
+      "reach": 0.3,
+      "efficiency": 0.15,
+      "safety": 0.1
+    }
+  },
+  "evidence": {
+    "seeds": [
+      "segment:restricted",
+      "fact:1",
+      "fact:3",
+      "fact:5",
+      "segment:intent",
+      "segment:new",
+      "segment:premium",
+      "topic:conversion"
+    ],
+    "evidence": [
+      {
+        "id": "fact:0",
+        "source": "synthetic:CRM:001",
+        "text": "Repeat buyers have shown consistent response to loyalty campaigns.",
+        "path": [
+          "segment:intent",
+          "segment:loyal",
+          "fact:0"
+        ]
+      },
+      {
+        "id": "fact:1",
+        "source": "synthetic:web:002",
+        "text": "Recent product exploration is associated with higher simulated response.",
+        "path": [
+          "fact:1"
+        ]
+      },
+      {
+        "id": "fact:2",
+        "source": "synthetic:media:003",
+        "text": "Broad prospect inventory offers lower modeled impression cost.",
+        "path": [
+          "segment:new",
+          "fact:2"
+        ]
+      },
+      {
+        "id": "fact:3",
+        "source": "synthetic:web:004",
+        "text": "Premium product exploration overlaps with high-intent traffic.",
+        "path": [
+          "fact:3"
+        ]
+      },
+      {
+        "id": "fact:5",
+        "source": "synthetic:consent:006",
+        "text": "No verified marketing consent; exclude from activation.",
+        "path": [
+          "fact:5"
+        ]
+      }
+    ],
+    "retrieved_segments": [
+      "intent",
+      "loyal",
+      "new",
+      "premium",
+      "restricted",
+      "winback"
+    ],
+    "graph_edges": [
+      [
+        "fact:0",
+        "segment:loyal"
+      ],
+      [
+        "fact:0",
+        "topic:retention"
+      ],
+      [
+        "fact:1",
+        "segment:intent"
+      ],
+      [
+        "fact:1",
+        "topic:conversion"
+      ],
+      [
+        "fact:2",
+        "segment:new"
+      ],
+      [
+        "fact:2",
+        "topic:reach"
+      ],
+      [
+        "fact:3",
+        "segment:premium"
+      ],
+      [
+        "fact:3",
+        "topic:conversion"
+      ],
+      [
+        "fact:5",
+        "segment:restricted"
+      ],
+      [
+        "fact:5",
+        "topic:policy"
+      ],
+      [
+        "segment:intent",
+        "segment:loyal"
+      ],
+      [
+        "segment:intent",
+        "segment:new"
+      ],
+      [
+        "segment:intent",
+        "segment:premium"
+      ],
+      [
+        "segment:intent",
+        "topic:conversion"
+      ],
+      [
+        "segment:intent",
+        "topic:purchase"
+      ],
+      [
+        "segment:intent",
+        "topic:web"
+      ],
+      [
+        "segment:loyal",
+        "segment:winback"
+      ],
+      [
+        "segment:loyal",
+        "topic:email"
+      ],
+      [
+        "segment:loyal",
+        "topic:loyalty"
+      ],
+      [
+        "segment:loyal",
+        "topic:retention"
+      ],
+      [
+        "segment:new",
+        "topic:acquisition"
+      ],
+      [
+        "segment:new",
+        "topic:display"
+      ],
+      [
+        "segment:new",
+        "topic:reach"
+      ],
+      [
+        "segment:premium",
+        "topic:conversion"
+      ],
+      [
+        "segment:premium",
+        "topic:premium"
+      ],
+      [
+        "segment:premium",
+        "topic:web"
+      ],
+      [
+        "segment:restricted",
+        "topic:conversion"
+      ],
+      [
+        "segment:restricted",
+        "topic:reach"
+      ],
+      [
+        "segment:winback",
+        "topic:email"
+      ],
+      [
+        "segment:winback",
+        "topic:retention"
+      ]
+    ]
+  },
+  "policy": {
+    "excluded": [
+      {
+        "id": "restricted",
+        "reasons": [
+          "consent",
+          "risk"
+        ]
+      }
+    ]
+  },
+  "optimization": {
+    "selected": {
+      "allocation": {
+        "loyal": 200,
+        "new": 500,
+        "premium": 300
+      },
+      "metrics": {
+        "spend": 1000,
+        "reach": 100509.99418829432,
+        "conversions": 926.7387030618895,
+        "efficiency": 0.9267387030618895,
+        "risk": 0.126,
+        "fatigue": 0.173,
+        "overlap_loss": 0.0
+      },
+      "score": 0.8899887349584328
+    },
+    "alternatives": [
+      {
+        "allocation": {
+          "loyal": 200,
+          "new": 700,
+          "winback": 100
+        },
+        "metrics": {
+          "spend": 1000,
+          "reach": 109930.95197156206,
+          "conversions": 737.6419423920448,
+          "efficiency": 0.7376419423920448,
+          "risk": 0.143,
+          "fatigue": 0.151,
+          "overlap_loss": 1126.4706130263658
+        },
+        "score": 0.8076720354656326,
+        "objective": "maximum_reach"
+      },
+      {
+        "allocation": {
+          "loyal": 300,
+          "new": 200,
+          "premium": 500
+        },
+        "metrics": {
+          "spend": 1000,
+          "reach": 79763.84596866729,
+          "conversions": 975.2366202837724,
+          "efficiency": 0.9752366202837723,
+          "risk": 0.118,
+          "fatigue": 0.224,
+          "overlap_loss": 0.0
+        },
+        "score": 0.8589925853184752,
+        "objective": "maximum_conversion"
+      },
+      {
+        "allocation": {
+          "loyal": 100
+        },
+        "metrics": {
+          "spend": 100,
+          "reach": 10811.464646618515,
+          "conversions": 134.92707878979908,
+          "efficiency": 1.3492707878979908,
+          "risk": 0.1,
+          "fatigue": 0.22,
+          "overlap_loss": 0.0
+        },
+        "score": 0.3257632597211891,
+        "objective": "maximum_efficiency"
+      },
+      {
+        "allocation": {
+          "loyal": 600
+        },
+        "metrics": {
+          "spend": 600,
+          "reach": 34957.55555242453,
+          "conversions": 436.2702932942582,
+          "efficiency": 0.7271171554904303,
+          "risk": 0.1,
+          "fatigue": 0.22,
+          "overlap_loss": 0.0
+        },
+        "score": 0.4615397942463129,
+        "objective": "minimum_risk"
+      }
+    ],
+    "evaluated": 2612,
+    "feasible": 2611,
+    "scales": {
+      "conversions": 975.2366202837724,
+      "reach": 109930.95197156206,
+      "efficiency": 1.3492707878979908
+    }
+  },
+  "evaluation": {
+    "passed": true,
+    "stress": [
+      {
+        "scenario": "baseline",
+        "metrics": {
+          "spend": 1000,
+          "reach": 100509.99418829432,
+          "conversions": 926.7387030618895,
+          "efficiency": 0.9267387030618895,
+          "risk": 0.126,
+          "fatigue": 0.173,
+          "overlap_loss": 0.0
+        },
+        "feasible": true
+      },
+      {
+        "scenario": "conversion_down_20pct",
+        "metrics": {
+          "spend": 1000,
+          "reach": 100509.99418829432,
+          "conversions": 741.3909624495117,
+          "efficiency": 0.7413909624495116,
+          "risk": 0.126,
+          "fatigue": 0.173,
+          "overlap_loss": 0.0
+        },
+        "feasible": true
+      },
+      {
+        "scenario": "media_cost_up_20pct",
+        "metrics": {
+          "spend": 1000,
+          "reach": 87101.38341907375,
+          "conversions": 801.6716162268764,
+          "efficiency": 0.8016716162268763,
+          "risk": 0.126,
+          "fatigue": 0.173,
+          "overlap_loss": 0.0
+        },
+        "feasible": true
+      }
+    ],
+    "snapshot_sha256": "ea762e717859e3f324bdebb47e3b0f0ea5916b1fb511e90b39d5886be17c71f4"
+  },
+  "status": "pending_approval",
+  "explanation": "Modeled allocation uses 1000 budget units, reaches approximately 100510 people and forecasts 926.7 conversions. Pairwise overlap adjustment: 0. Evidence: synthetic:CRM:001, synthetic:web:002, synthetic:media:003, synthetic:web:004, synthetic:consent:006. Synthetic/model-based estimates are not causal or guaranteed. Human approval is required.",
+  "explanation_mode": "deterministic"
+}
