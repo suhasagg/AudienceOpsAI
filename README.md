@@ -279,3 +279,106 @@ Google integration references: [Google Ads reporting](https://developers.google.
 
 **Outputs, failure handling and validation:** Measure constraint satisfaction, deterministic replay and audit integrity; no live Ads operational SLA claimed.
 
+## Meta / Facebook engineering — repository-specific visual gallery
+
+**Audience planning operations and Meta ad-set diagnostics.** Current README documents audience optimizer rather than an incident-RCA engine. Reuse graph, policy, deterministic plan scoring, evaluation and review; extend with plan operations, status and explicit rejection reasons.
+
+Independent proposed adaptations; no live Meta integration, official affiliation, internal architecture or measured outcomes claimed. Validate API version, app review, permissions and platform terms before implementing.
+
+### 01. Operational planning intake
+
+![AudienceOpsAI: Operational planning intake](docs/graphics/meta-facebook/01-operational-planning-intake.svg)
+
+**Concept and step-by-step workflow:** Validate scope, budget and objective inputs, run deterministic allocation and evaluate plan against approved evidence before enqueueing review.
+
+**Diagram reading guide:** Meta planning brief → Pin segment revision → Candidate allocations → Stress test → Review queue. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse existing planner/optimizer and approval ledger; add Meta account/ad-set reference and reporting revision to typed plan.
+
+**Expected outputs, failure handling and validation:** Reject invalid budget and unknown cohort; no campaign is changed.
+
+### 02. Plan dependency and evidence graph
+
+![AudienceOpsAI: Plan dependency and evidence graph](docs/graphics/meta-facebook/02-plan-dependency-and-evidence-graph.svg)
+
+**Concept and step-by-step workflow:** Track all sources and constraints on which a plan depends; pin graph revision and identify what must be recomputed after source changes.
+
+**Diagram reading guide:** Allocation plan → Ad-set references; Allocation plan → Cohort overlap; Allocation plan → Metric snapshot; Allocation plan → Policy evidence; Allocation plan → Reviewer decision. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Extend current graph/ledger contracts with Meta source provenance and explicit freshness dates.
+
+**Expected outputs, failure handling and validation:** Stale evidence invalidates review; no private membership data assumed.
+
+### 03. Operational exception triage
+
+![AudienceOpsAI: Operational exception triage](docs/graphics/meta-facebook/03-operational-exception-triage.svg)
+
+**Concept and step-by-step workflow:** Classify each failed hard constraint independently, collect source references and return explainable remediation of inputs or abstain.
+
+**Diagram reading guide:** Rejected plan → Spend violation; Rejected plan → Consent violation; Rejected plan → Missing overlap evidence; Spend violation → Typed diagnosis; Consent violation → Typed diagnosis; Missing overlap evidence → Typed diagnosis. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Extend existing policy and evaluator results with structured reason codes; not a service outage RCA workflow.
+
+**Expected outputs, failure handling and validation:** No relaxation of consent or budget; test multiple simultaneous failures.
+
+### 04. Plan status and replay
+
+![AudienceOpsAI: Plan status and replay](docs/graphics/meta-facebook/04-plan-status-and-replay.svg)
+
+**Concept and step-by-step workflow:** Record legal state transitions and replay exact numerical inputs after restart; preserve idempotent review decision and simulation export.
+
+**Diagram reading guide:** Requested → Validated → Optimized → Pending review → Terminal decision. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse durable approval ledger; add proposed plan operations view and account-scoped status endpoint.
+
+**Expected outputs, failure handling and validation:** Duplicate review and stale revision rejected; approved does not mean activated.
+
+### 05. Meta report freshness gate
+
+![AudienceOpsAI: Meta report freshness gate](docs/graphics/meta-facebook/05-meta-report-freshness-gate.svg)
+
+**Concept and step-by-step workflow:** Read allowed aggregate reports and normalize currency, attribution settings, action types and breakdowns before scoring.
+
+**Diagram reading guide:** Ad-set Insights → Validate account and dates → Check action definitions → Pin approved features → Plan eligibility. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Implement separate read-only Meta importer and staged feature contract ahead of existing graph import.
+
+**Expected outputs, failure handling and validation:** Reject partial or incompatible reports; don't infer overlap from reach totals.
+
+### 06. Operational constraint matrix
+
+![AudienceOpsAI: Operational constraint matrix](docs/graphics/meta-facebook/06-operational-constraint-matrix.svg)
+
+**Concept and step-by-step workflow:** Check plan feasibility, then perturb explicit fatigue/response assumptions and verify score replay. Escalate fragile plans.
+
+**Diagram reading guide:** Independent dimensions: Budget conservation; Frequency limit; Overlap uncertainty; Consent purpose; Source freshness; Independent review. No measured values are implied.
+
+**How to adapt the current repository:** Reuse existing deterministic stress-test evaluator; add Meta placement scenario labels and reasoned operations view.
+
+**Expected outputs, failure handling and validation:** Return no feasible plan if needed; no realized ROAS claim.
+
+### 07. Human review integrity
+
+![AudienceOpsAI: Human review integrity](docs/graphics/meta-facebook/07-human-review-integrity.svg)
+
+**Concept and step-by-step workflow:** Bind reviewer to exact plan and source revision, revalidate role and policy, record decision atomically before manual export.
+
+**Diagram reading guide:** Plan digest → Current revision; Reviewer identity → Role policy; Current revision → Decision record; Role policy → Decision record; Decision record → Manual export. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse independent review and audit ledger; Meta references stay read-only.
+
+**Expected outputs, failure handling and validation:** Self-approval, changed payload and replay fail; no Ads mutation.
+
+### 08. Plan operations validation
+
+![AudienceOpsAI: Plan operations validation](docs/graphics/meta-facebook/08-plan-operations-validation.svg)
+
+**Concept and step-by-step workflow:** Use synthetic plans and mock Meta reports; test failure classification and operational transition integrity separately from objective accuracy.
+
+**Diagram reading guide:** Independent dimensions: Duplicate request; Invalid transition; Expired report; Infeasible plan; Approval conflict; Audit replay. No measured values are implied.
+
+**How to adapt the current repository:** Extend current optimizer tests; distinguish planning diagnostics from incident observability.
+
+**Expected outputs, failure handling and validation:** No measured Meta operational SLA or live execution claim.
+
+Official references: [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview).
