@@ -382,3 +382,83 @@ Independent proposed adaptations; no live Meta integration, official affiliation
 **Expected outputs, failure handling and validation:** No measured Meta operational SLA or live execution claim.
 
 Official references: [Meta Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [WhatsApp Business Platform](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview).
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Microsoft Advertising audience-plan operations.** Current README documents audience optimization, not a deployed outage/RCA system. Reuse deterministic optimizer, policy checks, stress tests and review ledger; add operational planning status and source diagnostics.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Audience plan operational intake
+
+![AudienceOpsAI: Audience plan operational intake](docs/graphics/microsoft-azure/01-audience-plan-operational-intake.svg)
+
+**Concept and step-by-step workflow:** Validate the planning request, resolve source account and campaign references, pin allowed segment features and run deterministic optimizer. Enqueue only evaluated proposals.
+
+**Diagram reading guide:** Planning brief → Resolve account and ad group; Resolve account and ad group → Pin segment inputs; Pin segment inputs → Generate feasible plan; Generate feasible plan → Review queue. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse current plan workflow and approval ledger; extend typed plan inputs with Microsoft Advertising resource IDs and Customer Insights business-unit scope.
+
+**Expected outputs, failure handling and validation:** Reject unknown scope, invalid budget or stale inputs; no campaign activation.
+
+### 02. Report freshness and version gate
+
+![AudienceOpsAI: Report freshness and version gate](docs/graphics/microsoft-azure/02-report-freshness-and-version-gate.svg)
+
+**Concept and step-by-step workflow:** Retrieve permitted report, verify date range and compatible goal columns, check freshness and stage a versioned feature snapshot before scoring.
+
+**Diagram reading guide:** Reporting request → Completed report; Completed report → Validate columns and period; Validate columns and period → Feature snapshot; Feature snapshot → Plan eligibility. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Add proposed read-only Microsoft Reporting adapter; retain existing graph revision import and explicit segment mapping.
+
+**Expected outputs, failure handling and validation:** Partial report or changed conversion definition blocks evaluation; no guessed missing reach.
+
+### 03. Plan diagnostic branch
+
+![AudienceOpsAI: Plan diagnostic branch](docs/graphics/microsoft-azure/03-plan-diagnostic-branch.svg)
+
+**Concept and step-by-step workflow:** Classify each failed hard constraint independently, attach relevant source and reason code, propose input correction or return no feasible plan.
+
+**Diagram reading guide:** Rejected plan → Budget exception; Rejected plan → Consent exception; Rejected plan → Evidence exception; Budget exception → Typed diagnosis; Consent exception → Typed diagnosis; Evidence exception → Typed diagnosis. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend existing evaluator/policy result contract with typed diagnostics and source refs; do not rename this as incident root-cause analysis.
+
+**Expected outputs, failure handling and validation:** Multiple violations preserved; never relax consent or cap to obtain plan.
+
+### 04. Operational revision graph
+
+![AudienceOpsAI: Operational revision graph](docs/graphics/microsoft-azure/04-operational-revision-graph.svg)
+
+**Concept and step-by-step workflow:** Bind plan digest to the exact campaign context, overlap evidence and policy revision; inspect whether inputs changed before independent review.
+
+**Diagram reading guide:** Plan digest → Ad group metadata; Plan digest → Overlap evidence; Plan digest → Policy revision; Ad group metadata → Independent decision; Overlap evidence → Independent decision; Policy revision → Independent decision. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse existing review and audit models; add Microsoft source revision and explicit stale-plan status.
+
+**Expected outputs, failure handling and validation:** Any changed dependency requires recomputation and review; no automatic write.
+
+### 05. Lifecycle of a reviewed allocation
+
+![AudienceOpsAI: Lifecycle of a reviewed allocation](docs/graphics/microsoft-azure/05-lifecycle-of-a-reviewed-allocation.svg)
+
+**Concept and step-by-step workflow:** Record legal transitions with immutable input revision and idempotent decisions. Approved disposition permits only simulation/manual export.
+
+**Diagram reading guide:** Requested → Validated; Validated → Optimized; Optimized → Pending review; Pending review → Terminal disposition. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse approval ledger and status endpoints; add proposed operations dashboard and source freshness counters.
+
+**Expected outputs, failure handling and validation:** Test duplicate submission and conflicting approval; status does not imply ad delivery.
+
+### 06. Operations regression checks
+
+![AudienceOpsAI: Operations regression checks](docs/graphics/microsoft-azure/06-operations-regression-checks.svg)
+
+**Concept and step-by-step workflow:** Run fixtures for freshness, failure classification and legal transitions independently of objective score; replay plan from stored inputs.
+
+**Diagram reading guide:** Synthetic plan → Stale source; Synthetic plan → Infeasible constraints; Synthetic plan → Approval conflict; Stale source → Audit replay; Infeasible constraints → Audit replay; Approval conflict → Audit replay. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend existing optimizer tests with Microsoft report mocks and business-unit permissions.
+
+**Expected outputs, failure handling and validation:** No deployed Microsoft Ads operations or SLA claim; verify fail-closed behavior.
+
+References: [Microsoft Advertising report types](https://learn.microsoft.com/en-us/advertising/guides/report-types) · [Customer Insights](https://learn.microsoft.com/en-us/dynamics365/customer-insights/) · [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview).
