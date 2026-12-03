@@ -128,3 +128,39 @@ See [production readiness and threat model](docs/production-readiness.md). The p
 
 - [LangGraph StateGraph API](https://reference.langchain.com/python/langgraph/graph/state/StateGraph)
 - [Neo4j Python driver query manual](https://neo4j.com/docs/python-manual/current/query-simple/)
+
+## Google Ads engineering — detailed visual reference gallery
+
+Eight conceptual diagrams describe proposed Google Ads extensions. Existing project capabilities remain as documented; proposed graphs, connectors and cloud services are not claims of implementation, benchmark results or affiliation.
+
+### End-to-end reference architecture
+
+![End-to-end reference architecture](docs/graphics/google-ads/01-system-architecture.svg)
+
+### Typed advertising knowledge graph
+
+![Typed advertising knowledge graph](docs/graphics/google-ads/02-knowledge-graph.svg)
+
+### Bounded multi-agent reasoning
+
+![Bounded multi-agent reasoning](docs/graphics/google-ads/03-agent-workflow.svg)
+
+### Data ingestion and freshness
+
+![Data ingestion and freshness](docs/graphics/google-ads/04-data-pipeline.svg)
+
+### Security and human approval
+
+![Security and human approval](docs/graphics/google-ads/05-governance.svg)
+
+### Retrieval, reasoning and SLO plan
+
+![Retrieval, reasoning and SLO plan](docs/graphics/google-ads/06-evaluation.svg)
+
+### Advertising decision walkthrough
+
+![Advertising decision walkthrough](docs/graphics/google-ads/07-use-case.svg)
+
+### Google Cloud deployment blueprint
+
+![Google Cloud deployment blueprint](docs/graphics/google-ads/08-cloud-deployment.svg)
