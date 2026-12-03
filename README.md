@@ -133,6 +133,12 @@ See [production readiness and threat model](docs/production-readiness.md). The p
 
 Audience allocation operations and review. The current README describes the audience optimizer, not a completed observability/RCA engine. This proposed Google Ads adaptation follows its actual optimization scope. The ten diagrams below are independent conceptual proposals; they do not claim Google integration, deployment, measured results or affiliation.
 
+### Adaptation strategy for the current repository
+
+Current README describes an audience optimization implementation, not an operational incident-observability system. Reuse its deterministic graph/policy/optimizer and approval ledger. Add plan status, evidence freshness and validation diagnostics as Google Ads planning extensions without falsely claiming root-cause analysis.
+
+Google integration references: [Google Ads reporting](https://developers.google.com/google-ads/api/docs/reporting/uireports) · [GA4 Data API](https://developers.google.com/analytics/devguides/reporting/data/v1) · [Merchant API](https://developers.google.com/merchant/api/guides/products/overview). These are proposed adapter contracts; live data access and field compatibility must be validated separately.
+
 ### 01. Operational planning flow
 
 ![AudienceOpsAI: Operational planning flow](docs/graphics/google-ads/01-system-architecture.svg)
@@ -140,6 +146,12 @@ Audience allocation operations and review. The current README describes the audi
 **Concept and architecture.** Track plan versions and review outcomes instead of claiming automated incident remediation.
 
 **How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Audience brief; Tenant snapshot; Candidate plan; Stress test; Independent approval.
+
+**Step-by-step workflow:** Receive audience brief and objective weights, pin tenant graph snapshot, optimize candidate allocations, replay metrics and send for independent review.
+
+**How to adapt the current repository:** Reuse existing planning workflow, optimizer and audit ledger; add proposed Google account/campaign context to typed plan input.
+
+**Outputs, failure handling and validation:** Return plan ID, revision, feasibility and review state; reject unauthorized or infeasible requests.
 
 ### 02. Plan dependency graph
 
@@ -149,6 +161,12 @@ Audience allocation operations and review. The current README describes the audi
 
 **How to read it.** Nodes are domain components; arrows identify proposed dependencies or feedback. Components: Allocation plan; Segment; Overlap edge; Evidence; Objective; Consent policy.
 
+**Step-by-step workflow:** Link plan to segments, overlap constraints, objective weights, evidence and consent policies. Version all dependencies together so a later review can reproduce the plan.
+
+**How to adapt the current repository:** Reuse current segment/evidence graph schema; add proposed campaign references and explicit plan-to-source provenance links.
+
+**Outputs, failure handling and validation:** Reject stale revision and missing constraints; verify no cross-tenant edges.
+
 ### 03. Plan execution boundary
 
 ![AudienceOpsAI: Plan execution boundary](docs/graphics/google-ads/03-agent-workflow.svg)
@@ -156,6 +174,12 @@ Audience allocation operations and review. The current README describes the audi
 **Concept and architecture.** Only the optimizer determines the plan; the reviewer approves analysis, not Ads activation.
 
 **How to read it.** Branches are independent inputs or analyses that converge for a checked result. Components: Planning request; Graph specialist; Policy specialist; Optimizer; Audit reviewer.
+
+**Step-by-step workflow:** Run graph retrieval and policy specialist in parallel, join permitted segments, compute deterministic optimizer output and review stress-test results.
+
+**How to adapt the current repository:** Reuse existing LangGraph specialist topology and fixed objective calculation; extend input contract with normalized Google aggregates.
+
+**Outputs, failure handling and validation:** Test missing branch and denied policy; LLM explanation cannot modify plan numbers.
 
 ### 04. Operational status lifecycle
 
@@ -165,6 +189,12 @@ Audience allocation operations and review. The current README describes the audi
 
 **How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Requested; Validated; Optimized; Pending review; Approved or rejected.
 
+**Step-by-step workflow:** Track requested, validated, optimized, pending and approved/rejected states. Record each transition and guard against duplicate or invalid review operations.
+
+**How to adapt the current repository:** Reuse durable plan ledger and idempotency, add explicit operational status/reporting view as a proposed UI enhancement.
+
+**Outputs, failure handling and validation:** Test repeated submission, invalid transition and conflicting reviewer; approval means simulation export only.
+
 ### 05. Stress-test review matrix
 
 ![AudienceOpsAI: Stress-test review matrix](docs/graphics/google-ads/05-governance.svg)
@@ -172,6 +202,12 @@ Audience allocation operations and review. The current README describes the audi
 **Concept and architecture.** Operators use explicit checks to reject infeasible plans.
 
 **How to read it.** Compare separate evaluation or decision dimensions; cells are not measurements. Components: Budget conservation; Overlap uncertainty; Fatigue ceiling; Consent eligibility; Objective replay; Approval status.
+
+**Step-by-step workflow:** Replay plan under overlap uncertainty, response/fatigue bounds and budget constraints. Review feasibility and objective changes before approval.
+
+**How to adapt the current repository:** Reuse existing scenario evaluator and deterministic stress tests; attach Google aggregate source dates and parameter assumptions to each run.
+
+**Outputs, failure handling and validation:** Reject constraint violations and show fragility rather than claim realized ROAS improvement.
 
 ### 06. Evidence freshness inputs
 
@@ -181,6 +217,12 @@ Audience allocation operations and review. The current README describes the audi
 
 **How to read it.** Sources are separated from mapping and analysis outputs. Components: Ads aggregate metrics; GA4 aggregate outcomes; Approved segment features; Pinned revision; Eligibility filter; Plan validation.
 
+**Step-by-step workflow:** Read permitted Ads spend/conversion aggregates, GA4 outcomes and approved segment features. Normalize dates, currency and source definitions; pin a validated revision.
+
+**How to adapt the current repository:** Add read-only adapter and staging contract before graph import. Do not infer membership from platform audience counts.
+
+**Outputs, failure handling and validation:** Test stale features, partial reports and missing mapping; do not approve plans with inconsistent data grain.
+
 ### 07. Failed plan diagnosis
 
 ![AudienceOpsAI: Failed plan diagnosis](docs/graphics/google-ads/07-use-case.svg)
@@ -188,6 +230,12 @@ Audience allocation operations and review. The current README describes the audi
 **Concept and architecture.** Categorize validation failures; this is plan diagnosis, not measured advertising outage RCA.
 
 **How to read it.** Nodes are domain components; arrows identify proposed dependencies or feedback. Components: Rejected plan; Budget violation; Consent denial; Missing evidence; Constraint conflict; Review record.
+
+**Step-by-step workflow:** For failed plan classify budget, consent, evidence, constraint or revision error. Retain typed failure cause and affected input reference; recommend correction.
+
+**How to adapt the current repository:** Extend current validation result and audit metadata with operational diagnostics, not an outage RCA graph.
+
+**Outputs, failure handling and validation:** Test multiple simultaneous violations and unknown evidence; return no feasible plan if unresolved.
 
 ### 08. Human review workflow
 
@@ -197,6 +245,12 @@ Audience allocation operations and review. The current README describes the audi
 
 **How to read it.** Read the ordered stages from left to right; preserve evidence and state. Components: Plan digest; Check reviewer role; Check revision; Record decision; Export simulation.
 
+**Step-by-step workflow:** Review exact plan digest, current graph revision and role; bind approval to validated simulation payload and record decision atomically.
+
+**How to adapt the current repository:** Reuse independent approval ledger and export boundary; proposed Ads plan metadata stays read-only.
+
+**Outputs, failure handling and validation:** Test self-approval, stale snapshot and duplicated decision; no campaign mutation path.
+
 ### 09. Example allocation failure
 
 ![AudienceOpsAI: Example allocation failure](docs/graphics/google-ads/09-domain-controls.svg)
@@ -205,6 +259,12 @@ Audience allocation operations and review. The current README describes the audi
 
 **How to read it.** Branches are independent inputs or analyses that converge for a checked result. Components: Candidate audience mix; Shared reach exceeds assumption; Fatigue limit exceeded; Reject or recompute.
 
+**Step-by-step workflow:** For synthetic audience mix, find shared reach and fatigue risk; recompute under constraints or reject if no candidate is feasible.
+
+**How to adapt the current repository:** Reuse existing optimizer and policy logic; add explicit error explanation using verified overlap evidence.
+
+**Outputs, failure handling and validation:** Check no double-counted shared reach and no relaxed consent/budget; present why plan failed.
+
 ### 10. Operational test plan
 
 ![AudienceOpsAI: Operational test plan](docs/graphics/google-ads/10-domain-validation.svg)
@@ -212,3 +272,10 @@ Audience allocation operations and review. The current README describes the audi
 **Concept and architecture.** These tests concern planning operations; no observability deployment or measured SLO is claimed.
 
 **How to read it.** Compare separate evaluation or decision dimensions; cells are not measurements. Components: Duplicate request; Infeasible budget; Policy denial; Stale revision; Approval conflict; Audit replay.
+
+**Step-by-step workflow:** Build fixtures for infeasible budgets, denied consent, stale revision, duplicate request and approval conflict; replay results against audit ledger.
+
+**How to adapt the current repository:** Extend existing tests with mocked Google report input and failure classification; distinguish planning operations from service observability.
+
+**Outputs, failure handling and validation:** Measure constraint satisfaction, deterministic replay and audit integrity; no live Ads operational SLA claimed.
+
